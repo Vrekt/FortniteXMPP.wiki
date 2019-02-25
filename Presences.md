@@ -24,6 +24,9 @@ service.setOnlyHandleAvailablePresences(true);
 
 # Reload the roster and collect new presences
 
+This should be run every once and awhile, it will attempt to reload the roster internally and will also
+get the current presence for each user on the accounts friends list and invoke handlePresence.
+
 ```java
         Executors.newSingleThreadScheduledExecutor().scheduleWithFixedDelay(() -> {
             service.handlePreviouslyCollectedPresences();
