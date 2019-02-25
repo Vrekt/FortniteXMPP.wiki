@@ -1,5 +1,5 @@
 Welcome to the FortniteXMPP2 wiki!
 
-Here are a few links to get you started:
+Get started [here](https://github.com/Vrekt/FortniteXMPP2/wiki/Initialization-and-connecting-to-the-XMPP-service.).
 
-[]
+Remember, most of the source is documented!
