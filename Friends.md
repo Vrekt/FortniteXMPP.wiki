@@ -30,3 +30,8 @@ public class FriendHandler implements FriendListener {
     }
 }
 ```
+
+# Register the listener
+```java
+fortniteXmpp.getFriendService().addFriendListener(new FriendHandler());
+```
