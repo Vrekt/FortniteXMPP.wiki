@@ -208,6 +208,7 @@ service.sendPacket(new PacketPartyMemberExited(party, "192fd8eb7a144605bfda0e386
 # Other party actions
 
 To change the playlist:
+```java
 service.sendPacketTo(new PacketPartyData(fakeParty, PartyData.newBuilder(PartyDataType.CHANGE_PLAYLIST).setPlaylistName("Playlist_DefaultDuo").build()), from);
 ```
 
