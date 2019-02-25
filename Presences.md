@@ -36,9 +36,10 @@ service.setOnlyHandleAvailablePresences(true);
 ```java
     @Override
     public void handlePresence(FortnitePresence fortnitePresence) {
-
         fortnitePresence.getSessionId().ifPresent(sessionId -> {
-            System.out.println("Player: " + fortnitePresence.getAccountId() + "\nSession: " + sessionId + "\nPlaying: " + fortnitePresence.isPlaying()
+            System.out.println("Player: " + fortnitePresence.getAccountId() +
+                    "\nSession: " + sessionId +
+                    "\nPlaying: " + fortnitePresence.isPlaying()
                     + "\nParty: " + fortnitePresence.getPartyId().orElse(""));
         });
     }
