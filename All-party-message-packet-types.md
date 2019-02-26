@@ -76,9 +76,9 @@ Notes:
 }
 ```
 
-Notes:
- - If response = 2 that means it was rejected
- - Only got it to fire once when I accepted and the response was 1
+Legend:
+ - Response == 2 > ACCEPTED
+ - Response == 1 > REJECTED
 
 # Join request JSON payload
 ```json
@@ -105,8 +105,12 @@ Notes:
 }
 ```
 
+Legend:
+ - CrossplayPreference == 1 > OPTED IN
+ - CrossplayPreference == 3 > NOT OPTED IN
+ - CrossplayPreference == 0 > OPTED IN
+
 Notes:
- - CrossplayPrefence == 1 means Opted in, have not seen 0 yet
  - BuildId changes with every major Fortnite patch
  - appId is always Fortnite
 
@@ -140,8 +144,8 @@ Notes:
 ```
 
 Notes:
- - Presence permissions will sometimes be negative ? is also a random number
- - partyFlags, notAcceptingMembersReason and invitePermissions change based on privacy settings
+ - Presence permissions seem to always be positive in this request, but can sometimes be negative in party configuration.
+ - partyFlags, notAcceptingMembersReason and invitePermissions change based on privacy settings.
 
 # Join request rejected JSON payload
 ```json
@@ -161,9 +165,8 @@ Notes:
 ```
 
 Notes:
- - Rejection type is unknown, I was given this result trying to join with an invalid party ID and key.
- - Here is another payload from logs:
-   - `{"partyId":"LBXD4LSMYBKN7LQVWMQREVJ0BINGSAET","rejectionType":-252,"resultParam":"5a99a809bf17493abc9076cca7140986"} `
+ - Rejection types are unknown, the one given above was thrown when trying to join a party with an invalid ID and key.
+ - It may be random, but rejectionType can also be `-252` with the resultParam set to an accountId.
 
 # Join acknowledged JSON payload
 ```json
@@ -273,13 +276,16 @@ Notes:
 }
 ```
 
+Legend:
+ - emoteSection == -1 > NOT EMOTING / STOP EMOTING
+ - emoteSection == -2 > START EMOTING
+ - backpack = backbling
+
 Notes:
- - emoteSection = -1, no emote/stopped -2 = start
  - PlatformUniqueId_s seems to always be "INVALID"
- - backpack = backbling, pickaxe can also be apart of this
- - This will vary depending on whats being done, emoting will not show all of this
- - Same goes for changing a skin, backbling, pickaxe, etc.
- - Preload + ready = connect to matchmaking service
+ - This data is also sent for changing skin, backbling, pickaxe, etc. 
+ - This data is also sent for preloading and readying up, although not everything seen here is sent.
+ - If you set preload and ready up, Fortnite will attempt to connect to the matchmaking service.
 
 # Party member joined JSON payload
 ```json
@@ -395,9 +401,9 @@ Notes
 
 Notes:
  - Primary game session ID will be set if player is in game
- - MatchmakingResult and MatchmakingState are updated when matchmaking
- - PlatformSessions from my testing so far is always empty, even on mobile + PC devices
- - Playlist names start with "Playlist_<name>"
+ - MatchmakingResult and MatchmakingState will be updated when matchmaking stats are received, (eg. "Queue is full...")
+ - PlatformSessions array seems to always be empty
+ - Playlist names start with "Playlist_NAME_HERE", example: "Playlist_DefaultSolo"
 
 # Party configuration JSON payload
 ```json
@@ -422,8 +428,8 @@ Notes:
 ```
 
 Notes:
- - Party config presence permissions are always negative???
- - partyFlags, notAcceptingMembersReason and invitePermissions change based on privacy settings
+ - Presence permissions here seem to always be negative.
+ - partyFlags, notAcceptingMembersReason and invitePermissions change based on privacy settings.
 
 # Party query joinability JSON payload
 ```json
@@ -449,8 +455,12 @@ Notes:
 }
 ```
 
+Legend:
+ - CrossplayPreference == 1 > OPTED IN
+ - CrossplayPreference == 3 > NOT OPTED IN
+ - CrossplayPreference == 0 > OPTED IN
+
 Notes:
- - CrossplayPrefence == 1 means Opted in, have not seen 0 yet
  - BuildId changes with every major Fortnite patch
  - appId is always Fortnite
 
@@ -473,8 +483,11 @@ Notes:
 ```
 
 Notes:
- - Setting your "CrossplayPreference" to 3 will result in isJoinable, rejectionType and resultParam to be changed:
-   - "isJoinable":false,"rejectionType":1,"resultParam":"8"
+- Setting "CrossplayPreference" to 3 will result in the following response:
+```json
+"isJoinable":false,"rejectionType":1,"resultParam":"8"
+```
+
 
 
 
