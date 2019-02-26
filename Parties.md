@@ -1,76 +1,58 @@
-# BEHAVIOR, BEST PRACTICES AND GENERAL INFORMATION
-
 **EXAMPLES CAN BE FOUND AT THE BOTTOM OF THIS PAGE**
 
 **NEED HELP? DISCORD: VREKT#4387**
 
 **THIS WIKI IS A WIP**
 
-Wanting to send a party packet? All packets implement `PartyPacket`.
+# Overview
 
-Creating instances of these packets is simple, here's an example: (`service` refers to `PartyService`).
+**GENERAL**
 
-```java
-service.sendPacket(new PacketPartyInvitation(party, fortniteXmpp.getDisplayName(), sendInvitationTo));
-```
+All party requests, (e.g. invitations, data, configuration, etc) implement `PartyPacket`. They all follow the same naming scheme `PacketPartyNameHere`. An example: `PacketPartyInvitation`.
 
-Here we are sending an invite packet to the specified JID, (sendInvitationTo).
+Initializing packets can be done through their constructor. Other things like data, configuration, etc are done through Builders.
 
-There are also events for when the server, (or party leader) sends a packet to you.
- - To see all events available implement `PartyListener` and choose which methods you want to override.
- - If you want to respond to a packet sent to you, its best to use `event.getFrom()` instead of `party.getFrom()`
+FortniteXMPP2 has a basic event system. You can implement `PartyListener` and then choose the events you want to override. You can then register it with `PartyService#addPartyListener`.
 
-# Fake party practice
-Best practices for hosting a fake party and having it work.
+`PartyService#sendPacketToAll` will ignore your own account JID if present in the list.
 
- - Keep a list of all party members
- - Generate a random presence permission long for each party you create
- - Keep an instance of the party and configuration and use that instead of the party passed in from events
- - Keep an instance of your own party member data.
+**FAKE PARTIES**
 
-If you are party leader you are in-charge of directing data around.
+Fake parties refers to hosting a party yourself, (which requires a random ID and key to be generated.).
 
-For example: Leaving is sent by the client, you must capture the event and then broadcast the packet to all remaining members.
+Once you have created a fake party, you are in charge of authenticating and directing data around until somebody else is promoted to party leader.
 
-This also goes for everything else.
+Best practices for fake parties:
+ - Keep a list of all members
+ - Use `PartyService#sendPacketToAll` method for everything except for joining/authentication.
+ - Use `PartyService#sendTo` method for joining/authenticating.
+ - Keep an instance of your fake party and party configuration instead of using `event.getParty()`.
+ - Keep an instance of your own `PartyMemberData`.
+ - Listen for events and then rebroadcast them to other clients as needed.
 
-If you are sending a packet, you must send it to ** ALL ** party members, emoting, data, joining, leaving, promoting, ETC! Except for authentication stuff, like join request, join approve, etc.
+You can find a good fake party example [here](https://gist.github.com/Vrekt/6e2aa1ba0dcffb6e3e4cfef65443d706).
 
-This can be done by:
-```java
-service.sendPacketToAll(myPacket, membersList);
-```
+# How authentication works
 
-Need a good example of fake party? [link](https://gist.github.com/Vrekt/6e2aa1ba0dcffb6e3e4cfef65443d706)
+**FOR FAKE PARTIES**
 
-# Behavior
-This is to document the behavior of the `PartyService`
+ - Bot sends the invite: `PacketPartyInvitation` `com.epicgames.party.invitation`
+ - User receives invite, they send back `com.epicgames.party.queryjoinability`
+ - Bot receives `com.epicgames.party.queryjoinability` and responds with `PacketPartyQueryJoinabilityResponse` `com.epicgames.party.queryjoinability.response`
+ - User receives `com.epicgames.party.queryjoinability.response` and sends `com.epicgames.party.joinrequest`
+ - Bot receives `com.epicgames.party.joinrequest` and responds with PacketPartyJoinRequestApproved `com.epicgames.party.joinrequest.approved`
+ - User receives `com.epicgames.party.joinrequest.approved`and sends `com.epicgames.party.joinacknowledged`
+ - Bot receives `com.epicgames.party.joinacknowledged` and responds with `PacketPartyJoinAcknowledgedResponse` `com.epicgames.party.joinacknowledged.response`
+ - User receives `com.epicgames.party.joinacknowledged.response` and sends `com.epicgames.party.memberjoined`
+ - User sends `com.epicgames.party.memberdata`
 
-Currently, `PartyService#sendPacketToAll` will ignore the currents account JID if present in the party members list.
-
-# Register your PartyListener
-
-```java
-var service = fortniteXmpp.getPartyService();
-service.addPartyListener(new MyPartyListener());
-```
-
-# Events
-You can choose which events to implement from the `PartyListener` interface. Most of them are self explanatory,
-if you find an event that is somewhat confusing or you are not sure about the behavior some documentation can be found within the source.
-
-As mentioned above, when replying to an event, (sending a packet back, for example sending a join request when you are invited) its best to use `event.getFrom()` instead of `party.getFrom()`.
-
-Some events will have who it was sent from in the method arguments itself.
-
-```java
-@Override
-public void onJoinAcknowledged(Party party, Jid from) {
-    // in this case you should still use the from instead of party.getFrom();
-}
-```
-
-If you are using a fake party, (you created the party yourself) its also best to store this instance and use it instead of using the party instance passed in the method.
+**FOR PARTIES INVITED TO**
+ - User sends `com.epicgames.party.invitation`
+ - Bot receives `com.epicgames.party.invitation` and sends `PacketPartyJoinRequest` `com.epicgames.party.joinrequest`
+ - User receives `com.epicgames.party.joinrequest` and responds with `com.epicgames.party.joinrequest.approved`
+ - Bot receives ``com.epicgames.party.joinrequest.approved` and responds with `PacketPartyJoinAcknowledged` `com.epicgames.party.joinacknowledged`
+ - User receives `com.epicgames.party.joinacknowledged` and responds with `com.epicgames.party.joinacknowledged.response`
+ - Bot receives `com.epicgames.party.joinacknowledged.response` and responds with their own data.
 
 # Party configuration
 
