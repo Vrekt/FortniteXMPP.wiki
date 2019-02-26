@@ -140,6 +140,11 @@ This creates a configuration with private privacy type, allows friends of friend
 
 `presencePermissions` is for presence related things. This number should be 9 characters long, not less than 100000000 but not greater than 111111111. *If you are having issues with presencePermissions try a constant value like 171518976*
 
+**SENDING THE CONFIGURATION**
+```java
+service.sendPacket(new PacketPartyConfiguration(fakeParty, configuration);
+```
+
 # Party data
 
 `PartyData` contains information about privacy settings, the lobby information (such as a custom key, playlist, etc).
@@ -171,6 +176,11 @@ Playlist names usually start with "Playlist_NameHere", but the names can vary. F
 Change the custom key:
 ```java
 service.sendPacketTo(new PacketPartyData(fakeParty, PartyData.newBuilder(PartyDataType.CUSTOM_KEY).setCustomKey("KEY").build()), from);
+```
+
+**SENDING THE DATA**
+```json
+service.sendPacket(new PacketPartyData(data, from));
 ```
 
 # Member actions
