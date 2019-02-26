@@ -144,7 +144,26 @@ Notes:
  - partyFlags, notAcceptingMembersReason and invitePermissions change based on privacy settings
 
 # Join request rejected JSON payload
-TODO
+```json
+{"type":"com.epicgames.party.joinrequest.rejected","payload":{"partyId":"81ECLE8TAYJXFSW10LVKEQEAHBUZRDHQ","rejectionType":-686087675,"resultParam":""},"timestamp":"2019-02-26T05:15:01.650Z"}
+```
+
+```
+{
+  "type": "com.epicgames.party.joinrequest.rejected",
+  "payload": {
+    "partyId": "81ECLE8TAYJXFSW10LVKEQEAHBUZRDHQ",
+    "rejectionType": -686087675,
+    "resultParam": ""
+  },
+  "timestamp": "2019-02-26T05:15:01.650Z"
+}
+```
+
+Notes:
+ - Rejection type is unknown, I was given this result trying to join with an invalid party ID and key.
+ - Here is another payload from logs:
+   - `{"partyId":"LBXD4LSMYBKN7LQVWMQREVJ0BINGSAET","rejectionType":-252,"resultParam":"5a99a809bf17493abc9076cca7140986"} `
 
 # Join acknowledged JSON payload
 ```json
