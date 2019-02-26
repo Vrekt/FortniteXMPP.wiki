@@ -30,4 +30,4 @@ This should be done when you exit the application, if the connection is not clos
 xmpp.disconnect();
 ```
 
-This also clears and maps/lists created internally.
+This also clears any maps/lists created internally.
