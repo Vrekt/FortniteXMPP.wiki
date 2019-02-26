@@ -54,53 +54,22 @@ You can find a good fake party example [here](https://gist.github.com/Vrekt/6e2a
  - User receives `com.epicgames.party.joinacknowledged` and responds with `com.epicgames.party.joinacknowledged.response`
  - Bot receives `com.epicgames.party.joinacknowledged.response` and responds with their own data.
 
-# Party configuration
+# Party Member data
 
-This is still somewhat WIP, just one thing is a bit iffy and thats detecting correct party privacy settings.
+**OVERVIEW**
 
-Party configuration has data about the parties privacy settings, presence information and 'max members'. (which is not limited to 4)
+`PartyMemberData` is data about the player. It is always required when joining or else the party will be bugged.
 
-If you are planning to use a fake party, you need to create one yourself, which is fairly easy.
+This data includes things like:
+ - Their cosmetic loadout
+ - Their battle pass information, (purchased?, xp boost.., etc)
+ - Their location (in-game, watching replay)
+ - If they are emoting
+ - If they have preloaded content
+ - If they are ready
+ - How many players are left in their game, (if in game)
 
-```java
-var configuration = new PartyConfiguration(PrivacyType.PRIVATE, true, 4, presencePermissions);
-```
-
-This creates a configuration with private privacy type, allows friends of friends, and has a max size of 4.
-
-`presencePermissions` is still somewhat unknown. I can only assume its for "syncing" presence updates between party members.
-
-This number should be 9 in length, greater than 100000000 but less than (this is still iffy) 199999998.
-
-If you are having issues with presence permissions, (stuff like party members not joining when invited) try a constant number like: (171518976)
-
-# Create a fake party
-
-This generates a random 32 character `partyId` and `accessKey` which is required for parties.
-
-You must provide a party configuration.
-
-```java
-var party = Party.createParty(configuration)
-```
-
-# Party Member Data
-
-This is the data sent by every party member and includes things like
- - Their skin
- - Their backbling
- - Their banner
- - Their pickaxe
- - Battle pass information
- - Are they emoting?
- - Are they ready?
- - How many players are alive in their game
- - Where they are (in game, watching replay, etc)
-
-Failure to send your own member data or incorrectly sending it to others if you are hosting a fake party will result in them not being shown, not being able to ready up, etc.
-
-# Bulding your own party member data
-
+**BUILDING YOUR OWN DATA**
 ```java
 var data = PartyMemberData.newBuilder(MemberDataBuildType.MEMBER)
                 .setSkin(Skin.CID_028_Athena_Commando_F)
@@ -108,51 +77,124 @@ var data = PartyMemberData.newBuilder(MemberDataBuildType.MEMBER)
                 .setPlatform(PlatformType.WIN).build();
 ```
 
-This is the most basic version, all three fields above are required.
+This is the most basic version, only these three methods are required to be set.
 
-There are more fields and customization you can do, be sure to check out all the methods.
+**THE MEMBERDATABUILDTYPE ENUM**
 
-# Explanation of MemberDataBuildType
+This enum is for specifying what kind of data you want to build.
 
- - MEMBER - Build data yourself, mostly for yourself.
- - OTHER_MEMBER - This is mostly used internally to build data from another member for events.
- - SKIN - Change your skin
- - BACKBLING - Change your backbling
- - READY - Ready up
- - PRELOADED - Send a message that you have preloaded, this will connect to the matchmaking service then, but will fail.
- - PLAYERS_LEFT - Set how many players are left in the game
+ - MEMBER - Allows you to build your own complete data set.
+ - OTHER_MEMBER - Is used internally for events.
+ - SKIN - Allows you to change your skin
+ - BACKBLING - Allows you to change your backbling
+ - READY - Allows you to set a ready status.
+ - PRELOADED - Allows you to set a preloaded status.
+ - PLAYERS_LEFT - Allows you to set a location and how many players are alive in the game.
 
-# Sending the data
+When building with types other than `MEMBER` and `OTHER_MEMBER` only the method relevant to the build type is required.
+
+Example:
 
 ```java
-service.sendPacket(new PacketPartyMemberData(party, myData));
+var data = PartyMemberData.newBuilder(MemberDataBuildType.SKIN).setSkin(Skin.CID_028_Athena_Commando_F).build();
 ```
 
-# Changing your cosmetic loadout
-
-Skin:
 ```java
-var skin = PartyMemberData.newBuilder(MemberDataBuildType.SKIN).setSkin(Skin.CID_189_Athena_Commando_F_Exercise).build();
-service.sendPacket(new PacketPartyMemberData(party, skin));
+var data = PartyMemberData.newBuilder(MemberDataBuildType.BACKBLING).setBackbling(Backbling.BID_056_FighterPilot).build();
 ```
 
-Backbling:
+```
+var data = PartyMemberData.newBuilder(MemberDataBuildType.READY).setIsReady(true).build();
+```
+
+You can then send these updates with the `PartyService`.
 ```java
-var backbling = PartyMemberData.newBuilder(MemberDataBuildType.BACKBLING).setBackbling(Backbling.BID_005_Raptor).build();
-service.sendPacket(new PacketPartyMemberData(party, backbling));
+service.sendPacket(new PacketPartyMemberData(data, whoImSendingTo));
 ```
 
-Fake being in-game:
+**WHEN TO SEND YOUR DATA?**
+
+If you are joining another party, its best to send your data when the event `onJoinAcknowledgedResponse` is fired.
+
+An example:
 ```java
-var inGame = PartyMemberData.newBuilder(MemberDataBuildType.PLAYERS_LEFT).setLocation("InGame").setPlayersLeft(88).build();
-service.sendPacket(new PacketPartyMemberData(party, inGame));
+    @Override
+    public void onJoinAcknowledgedResponse(Party party, Jid from) {
+        // the server (our party leader) has received our join acknowledged packet.
+        // they send back a response and this is where we send data about ourself.
+        service.sendPacket(new PacketPartyMemberData(party, myData));
+    }
 ```
 
-# Examples
+If you are self hosting a party (aka fake party), its best to send it when the event `onJoinAcknowledged` is fired.
 
-Create a fake party and allow people to join and be invited [link](https://gist.github.com/Vrekt/6e2aa1ba0dcffb6e3e4cfef65443d706).
+# Party configuration
 
-Have the bot join a party when invited [link](https://gist.github.com/Vrekt/9242a9466e7ea8fbe550514f10632bde).
+`PartyConfiguration` contains information about the parties privacy settings.
+
+You can create your own configuration like so:
+```java
+var configuration = new PartyConfiguration(PrivacyType.PRIVATE, true, 4, presencePermissions);
+```
+This creates a configuration with private privacy type, allows friends of friends, and has a max size of 4.
+
+`presencePermissions` is for presence related things. This number should be 9 characters long, not less than 100000000 but not greater than 111111111. *If you are having issues with presencePermissions try a constant value like 171518976*
+
+# Party data
+
+`PartyData` contains information about privacy settings, the lobby information (such as a custom key, playlist, etc).
+
+When self hosting a party (aka fake party) you must build a full set of `PartyData` to send or else the party will be bugged.
+
+To build:
+```java
+var data = new PacketPartyData(fakeParty, PartyData.newBuilder(PartyDataType.FULL)
+                .setPlaylistName("Playlist_DefaultDuo")
+                .setPartyType("Private") // private party
+                .setPartyInviteRestriction("AnyMember") // any member can join, allow friends of friends basically
+                .setOnlyLeaderFriendsCanJoin(false) // ^^
+                .setMatchmakingInfoString("") // prevent errors
+                .setCustomKey("").build();
+```
+
+This will build a full set of data to be sent. Make sure you set the related privacy settings accordingly.
+
+**OTHER EXAMPLES**
+
+Change the playlist:
+```java
+service.sendPacketTo(new PacketPartyData(fakeParty, PartyData.newBuilder(PartyDataType.CHANGE_PLAYLIST).setPlaylistName("Playlist_DefaultDuo").build()), from);
+```
+
+Playlist names usually start with "Playlist_NameHere", but the names can vary. For example: the mode "One shot" would not actually be "Playlist_OneShot" but instead "Playlist_Low_Squads".
+
+Change the custom key:
+```java
+service.sendPacketTo(new PacketPartyData(fakeParty, PartyData.newBuilder(PartyDataType.CUSTOM_KEY).setCustomKey("KEY").build()), from);
+```
+
+# Member actions
+
+**BEHAVIOR**
+
+`PartyMemberExited` is always sent by the client, if you are self hosting (aka fake party) you must rebroadcast this packet to all other members.
+
+Other party member actions are not sent, you must construct them yourself.
+
+**ACTIONS**
+To promote a member:
+```java
+// service.sendPacket(new PacketPartyMemberPromoted("party", "accountId", "wasFromLeaderLeaving"));
+service.sendPacket(new PacketPartyMemberPromoted(party, "192fd8eb7a144605bfda0e386f10ed18", false));
+```
+
+You can also force promote yourself, simply set the accountId to your accountId and set "fromLeaderLeaving" to true.
+
+To leave a party:
+```java
+// service.sendPacket(new PacketPartyMemberExited("party", "accountId", "wasKicked"));
+service.sendPacket(new PacketPartyMemberExited(party, "192fd8eb7a144605bfda0e386f10ed18", false));
+```
 
 # Emoting in parties
 
@@ -171,37 +213,21 @@ To emote:
 service.sendPacket(new PacketPartyEmote(party, Emoji.Emoji_1HP));
 ```
 
-# Member actions
+# Create a fake party
 
-To promote a member:
+This generates a random 32 character `partyId` and `accessKey` which is required for parties.
+
+You must provide a party configuration.
+
 ```java
-// service.sendPacket(new PacketPartyMemberPromoted("party", "accountId", "wasFromLeaderLeaving"));
-service.sendPacket(new PacketPartyMemberPromoted(party, "192fd8eb7a144605bfda0e386f10ed18", false));
+var party = Party.createParty(configuration)
 ```
 
-You can also force promote yourself, simply set the accountId to your accountId and set "fromLeaderLeaving" to true.
+# Examples
 
-To leave a party:
-```java
-// service.sendPacket(new PacketPartyMemberExited("party", "accountId", "wasKicked"));
-service.sendPacket(new PacketPartyMemberExited(party, "192fd8eb7a144605bfda0e386f10ed18", false));
-```
+Create a fake party and allow people to join and be invited [link](https://gist.github.com/Vrekt/6e2aa1ba0dcffb6e3e4cfef65443d706).
 
-# Other party actions
-
-To change the playlist:
-```java
-service.sendPacketTo(new PacketPartyData(fakeParty, PartyData.newBuilder(PartyDataType.CHANGE_PLAYLIST).setPlaylistName("Playlist_DefaultDuo").build()), from);
-```
-
-Playlist names usually start with "Playlist_<name>", but the names can vary. For example: the mode "One shot" would not actually be "Playlist_OneShot" but instead "Playlist_Low_Squads".
-
-To change the custom key:
-```java
-service.sendPacketTo(new PacketPartyData(fakeParty, PartyData.newBuilder(PartyDataType.CUSTOM_KEY).setCustomKey("KEY").build()), from);
-```
-
-
+Have the bot join a party when invited [link](https://gist.github.com/Vrekt/9242a9466e7ea8fbe550514f10632bde).
 
 
 
