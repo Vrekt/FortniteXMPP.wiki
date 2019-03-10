@@ -150,6 +150,9 @@ service.sendPacket(new PacketPartyConfiguration(fakeParty, configuration);
 This generates a random 32 character `partyId` and `accessKey` which is required for parties.
 
 You must provide a party configuration.
+```java
+fakeParty = Party.createParty(configuration);
+```
 
 # Party data
 
