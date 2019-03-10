@@ -234,6 +234,9 @@ var party = Party.createParty(configuration)
 ```
 
 # Events
+
+Implement `PartyListener` and choose which events you want to override.
+
 ```java
 /**
      * Invoked when an invitation is received.
@@ -277,7 +280,7 @@ var party = Party.createParty(configuration)
      * @param party the party
      */
     default void onJoinRequestRejected(Party party, Jid from) {
-
+        System.out.println("rejected :(");
     }
 
     /**
@@ -304,7 +307,7 @@ var party = Party.createParty(configuration)
      * @param event the event
      */
     default void onPartyQueryJoinability(PartyQueryJoinabilityEvent event) {
-
+        System.out.println("Query: " + event.getCrossplayPreference());
     }
 
     /**
@@ -324,7 +327,12 @@ var party = Party.createParty(configuration)
      * @param from  who it was sent from
      */
     default void onPartyMemberData(Party party, OtherPartyMemberData data, Jid from) {
+        System.out.println("Skin: " + data.getSkinName().orElse(""));
+        System.out.println("Backbling: " + data.getBackbling().orElse(""));
+        System.out.println("Level: " + data.getSeasonLevel());
+        final var pass = data.getBattlePass();
 
+        System.out.println("Purchased: " + pass.hasPurchased());
     }
 
     /**
