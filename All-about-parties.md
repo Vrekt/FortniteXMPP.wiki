@@ -2,6 +2,7 @@ This page tries to cover everything about parties, including the capabilities of
 
 # Overview
 **GENERAL**
+
 All party requests (as in packets used to communicate to other party members) implement `PartyRequest`.
 
 Initializing requests is done through the constructor. Here is an example of creating an invite request:
