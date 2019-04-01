@@ -18,3 +18,10 @@ xmpp.connectAsync(result -> {
 ```
 
 If `result` is false this indicates that the attempt made to connect failed.
+
+# Cleanup
+To cleanup and disconnect use, make sure to always do this or else you will be spammed with packets next connect.
+
+```java
+xmpp.disconnect();
+```
