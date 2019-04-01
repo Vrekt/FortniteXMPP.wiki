@@ -7,6 +7,7 @@ This page tries to cover everything about parties, including the capabilities of
 Check out my gist, currently two examples exist.
 
 [FakePartyExample](https://gist.github.com/Vrekt/c6cb7cc3c9389a3faff7909f6f3d38e9)
+
 [JoinPartyOnceInvitedExample](https://gist.github.com/Vrekt/49c89d1b0e21cde913757453ac13d47f)
 
 **GENERAL**
