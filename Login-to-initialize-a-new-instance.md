@@ -1,0 +1,20 @@
+Start by creating a new instance of `FortniteXMPP` by:
+```java
+final var xmpp = FortniteXMPP.newFortniteXMPP(username, password, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN)
+```
+
+This will attempt to login to Fortnite, if that failed this will throw a `FortniteAuthenticationException`.
+
+Finally, we can connect to the service.
+```java
+xmpp.connect();
+```
+
+Or you can connect async
+```
+xmpp.connectAsync(result -> {
+                
+});
+```
+
+If `result` is false this indicates that the attempt made to connect failed.
