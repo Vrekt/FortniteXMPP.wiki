@@ -2,8 +2,8 @@ Here is a basic example of how to listen for messages and reply to them.
 
 ```java
 xmpp.chat().addIncomingMessageListener(message -> {
-System.err.println("Message: " + message.getMessage() + ", from: " + message.getFrom().asUnescapedString());
-if (message.getMessage().equalsIgnoreCase("hello")) message.reply("Hey!");
+   System.err.println("Message: " + message.getMessage() + ", from: " + message.getFrom().asUnescapedString());
+   if (message.getMessage().equalsIgnoreCase("hello")) message.reply("Hey!");
 });
 ```
 
