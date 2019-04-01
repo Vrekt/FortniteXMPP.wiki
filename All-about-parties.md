@@ -3,6 +3,7 @@ This page tries to cover everything about parties, including the capabilities of
 # Overview
 
 **EXAMPLES**
+
 Check out my gist, currently two examples exist.
 
 [FakePartyExample](https://gist.github.com/Vrekt/c6cb7cc3c9389a3faff7909f6f3d38e9)
