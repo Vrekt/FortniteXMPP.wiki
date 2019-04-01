@@ -1,6 +1,13 @@
 This page tries to cover everything about parties, including the capabilities of the library itself!
 
 # Overview
+
+**EXAMPLES**
+Check out my gist, currently two examples exist.
+
+[FakePartyExample](https://gist.github.com/Vrekt/c6cb7cc3c9389a3faff7909f6f3d38e9)
+[JoinPartyOnceInvitedExample](https://gist.github.com/Vrekt/49c89d1b0e21cde913757453ac13d47f)
+
 **GENERAL**
 
 All party requests (as in packets used to communicate to other party members) implement `PartyRequest`.
@@ -68,6 +75,14 @@ data.setPartyIdAndBuild(partyIdHere);
 // send the data....
 ```
 
+There are many static methods to do various things with `PartyMemberData` make sure you check them all out!
+
+Here are a few:
+```java
+PartyMemberData.forNewBackbling(<args>);
+PartyMemberData.forReadyStatus(<args>);
+```
+
 You can also receive somebody elses `PartyMemberData` and get properties about them! Do this by overriding `onPartyMemberDataReceived` in `PartyListener`.
 ```java
     @Override
@@ -106,5 +121,70 @@ Or if you are using a fake party (a party you created) you would want to overrid
 ```
 
 **NOTE: You must send more than just this for fake parties, if you need an example click [here](https://gist.github.com/Vrekt/c6cb7cc3c9389a3faff7909f6f3d38e9)**
+
+# Party configuration
+The party configuration contains information about the privacy settings of the party.
+
+You can create a party configuration like so:
+```java
+final var presencePermissions = ThreadLocalRandom.current().nextLong(100000000L, 111111111L);
+final var configuration = new PartyConfiguration(PrivacySetting.PRIVATE_ALLOW_FRIENDS_OF_FRIENDS, 4, presencePermissions);
+```
+
+The above code snippet creates a configuration that allows friends of friends and has a max party size of 4.
+
+You can send the above created configuration like so:
+```java
+final var resource = xmpp.party();
+// ....
+
+resource.sendRequestTo(new PartyUpdateConfiguration(party, configuration), to);
+```
+
+# Party Data
+Party data contains information about the privacy, playlist, custom key, etc.
+
+You can create your own like so:
+```java
+final var presencePermissions = ThreadLocalRandom.current().nextLong(100000000L, 111111111L);
+final var configuration = new PartyConfiguration(PrivacySetting.PRIVATE_ALLOW_FRIENDS_OF_FRIENDS, 4, presencePermissions);
+
+final var data = PartyData.createNewWithConfiguration(configuration, StandardPlaylists.SQUAD, partyId);
+```
+
+You can provide your own playlist name instead of using `StandardPlaylists`.
+
+You can also change the playlist, custom key and privacy settings with the static methods like so:
+```java
+PartyData.forNewCustomKey("abc123", partyId);
+PartyData.forNewPlaylist(StandardPlaylists.CREATIVE.getName(), partyId);
+PartyData.forNewPrivacySettings(configuration, partyId);
+```
+
+# Party members
+
+**PROMOTE SOMEBODY TO PARTY LEADER**
+```java
+resource.sendRequestTo(new PartyMemberPromoted(party, "192fd8eb7a144605bfda0e386f10ed18", false), party.members());
+```
+
+**TO LEAVE A PARTY**
+```java
+resource.sendRequestTo(new PartyMemberExited(party, "192fd8eb7a144605bfda0e386f10ed18", false), party.members());
+```
+
+**TO EMOTE OR DANCE IN A PARTY**
+```java
+resource.sendRequestTo(new PartyEmote(party, Dance.EID_BreakDance, PartyEmote.Stage.START), party.members());
+// stop it sometime later or never....
+// ...
+resource.sendRequestTo(new PartyEmote(party, Dance.EID_BreakDance, PartyEmote.Stage.STOP), party.members());
+```
+
+```java
+resource.sendRequestTo(new PartyEmote(party, Emoji.Emoji_100APlus), party.members());
+```
+
+
 
 
