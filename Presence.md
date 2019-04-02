@@ -4,10 +4,10 @@ The `PresenceResource` can be used to collect session IDs, party information, an
 
 You can implement `FortnitePresenceListener` and start listening to all presences sent to you.
 ```java
-            xmpp.presence().addPresenceListener(presence -> {
-                System.err.println("Presence From: " + presence.accountId());
-                System.err.println("Session: " + presence.sessionId().orElse("No Session"));
-            });
+xmpp.presence().addPresenceListener(presence -> {
+    System.err.println("Presence From: " + presence.accountId());
+    System.err.println("Session: " + presence.sessionId().orElse("No Session"));
+});
 ```
 
 # Handler
@@ -49,8 +49,8 @@ public final class PresenceHandler implements FortnitePresenceHandler {
 }
 ```
 
-`isActive` indicates if this handler is active or not.
-`isReady` indicates if this handler is ready for presences or not, useful for blocking operations.
-`isRelevant` indicates if a certain account ID is relevant to this handler.
+- `isActive` indicates if this handler is active or not.
+- `isReady` indicates if this handler is ready for presences or not, useful for blocking operations.
+- `isRelevant` indicates if a certain account ID is relevant to this handler.
 
 When a new presence is received, the internal `PresenceResource` will ensure handlers are active, ready and the presence is relevant.
