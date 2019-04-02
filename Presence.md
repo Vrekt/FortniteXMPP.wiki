@@ -7,6 +7,7 @@ xmpp.presence().setOnlyHandleAvailablePresences(true);
 ```
 
 **If you want to reload the roster**
+
 The boolean value indicates whether or not to wait for the roster to finish reloading. If this value is true the method will block until reloading is complete.
 
 ```java
