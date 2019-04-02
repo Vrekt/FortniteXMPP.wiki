@@ -19,11 +19,15 @@ xmpp.presence().reloadRoster(false);
 xmpp.presence().handleAllRosterEntries();
 ```
 
+# Notice
+The `FortnitePresence` interface has a method `isValid`, which returns false if there was an error parsing the presence.
+
 # Listener
 
 You can implement `FortnitePresenceListener` and start listening to all presences sent to you.
 ```java
 xmpp.presence().addPresenceListener(presence -> {
+    if(!presence.isValid()) return; // always make sure its valid before continuing!
     System.err.println("Presence From: " + presence.accountId());
     System.err.println("Session: " + presence.sessionId().orElse("No Session"));
 });
