@@ -33,6 +33,8 @@ com.epicgames.party.queryjoinability - Query if you can join a party
 com.epicgames.party.queryjoinability.response - A response to that query
 
 com.epicgames.party.leaverequest - Useless, only sent to self, if sent to another client is rejected
+
+com.epicgames.tournaments.complete - Sent when a tournament is completed, seems to only be with the test tournaments.
 ```
 
 # Invitation JSON payload
@@ -488,6 +490,43 @@ Notes:
 "isJoinable":false,"rejectionType":1,"resultParam":"8"
 ```
 
-
+# Tournament completed payload
+```
+{"type":"com.epicgames.tournaments.complete","payload":"{
+    "gameId": "Fortnite",
+    "eventId": "epicgames_GauntletTest_Solo",
+    "eventWindowId": "GauntletTest_Solo_Event4",
+    "teamId": "192fd8eb7a144605bfda0e386f10ed18",
+    "teamAccountIds": [
+        "192fd8eb7a144605bfda0e386f10ed18"
+    ],
+    "pointsEarned": 0,
+    "rank": 2733928,
+    "percentile": 0.83200105174519401,
+    "score": 80001,
+    "pointBreakdown":
+    {
+        "MATCH_PLAYED_STAT:1":
+        {
+            "timesAchieved": 2,
+            "pointsEarned": -4
+        }
+    },
+    "sessionHistory": [
+        {
+            "sessionId": "d3a45b8adaff4c34a43d0716af36f8cb",
+            "endTime": "2019-03-25T01:48:14.075Z",
+            "trackedStats":
+            {
+                "PLACEMENT_STAT_INDEX": 60,
+                "TEAM_ELIMS_STAT_INDEX": 0,
+                "MATCH_PLAYED_STAT": 1,
+                "PLACEMENT_TIEBREAKER_STAT": 40,
+                "VICTORY_ROYALE_STAT": 0
+            }
+        }
+    ]
+}","timestamp":"2019-03-25T01:57:00.913Z"}
+```
 
 
