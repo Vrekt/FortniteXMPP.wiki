@@ -1,5 +1,23 @@
 The `PresenceResource` can be used to collect session IDs, party information, and server information!
 
+# Misc stuff
+**If you want to only handle available presences: (this is already enabled by default)**
+```java
+xmpp.presence().setOnlyHandleAvailablePresences(true);
+```
+
+**If you want to reload the roster**
+The boolean value indicates whether or not to wait for the roster to finish reloading. If this value is true the method will block until reloading is complete.
+
+```java
+xmpp.presence().reloadRoster(false);
+```
+
+**If you want to handle your whole friends list at once**
+```java
+xmpp.presence().handleAllRosterEntries();
+```
+
 # Listener
 
 You can implement `FortnitePresenceListener` and start listening to all presences sent to you.
