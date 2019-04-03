@@ -22,3 +22,6 @@ This will reconnect every 7 hours.
 if(xmpp.isReconnecting()) // do something
 ```
 
+# Closing notes
+If a connection error occurs then the library will attempt to automatically reconnect within 5 seconds.
+
