@@ -34,5 +34,7 @@ There are also sync methods to connect, aswell as methods to add builders instea
 
 # Getting an account
 ```java
+final var mainAccount = provider.getByDisplayName("vrekt");
+final var backup = provider.getByDisplayName("vrekt 2");
 final var other = provider.getByAccountId("192fd8eb7a144605bfda0e386f10ed18");
 ```
