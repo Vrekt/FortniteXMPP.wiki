@@ -29,5 +29,5 @@ if(xmpp.isReconnecting()) // do something
 ```
 
 # Closing notes
-If a connection error occurs then the library will attempt to automatically reconnect within 5 seconds.
+If a connection error occurs then the library will attempt to automatically reconnect within the specified time from the configuration, or 5 seconds as default.
 
