@@ -4,15 +4,21 @@ For accounts with a large amount of friends problems can arise with the roster. 
 
 Its recommended to disable roster loading for accounts with more than 1K friends. Here's how:
 ```java
-final var xmpp = FortniteXMPP.newFortniteXMPP(username, password, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN);
-xmpp.setLoadRoster(false);
+final var configuration = new FortniteXMPPConfiguration(true, false);
+final var xmpp = FortniteXMPP.newFortniteXMPP(username, password, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN, configuration);
 xmpp.connect();
 ```
+
+This configuration has:
+- Logging exceptions enabled
+- Loading roster disabled
 
 # Connection handling
 If you run a service that runs 24/7 it may be desirable to automatically reconnect every X hours since the Fortnite access token only lasts 8 hours.
 ```java
-xmpp.keepConnectionAlive(7, TimeUnit.HOURS);
+final var configuration = new FortniteXMPPConfiguration(true, true, true, 7, TimeUnit.HOURS);
+final var xmpp = FortniteXMPP.newFortniteXMPP(username, password, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN, configuration);
+xmpp.connect();
 ```
 
 This will reconnect every 7 hours.
