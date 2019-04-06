@@ -1,7 +1,13 @@
 Start by creating a new instance of `FortniteXMPP` by:
 ```java
-final var xmpp = FortniteXMPP.newFortniteXMPP(username, password, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN)
+final var configuration = new FortniteXMPPConfiguration(true, true, true);
+final var xmpp = FortniteXMPP.newFortniteXMPP(username, password, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN, configuration);
 ```
+
+The configuration used in this example has:
+- Log exceptions/warnings enabled
+- Load roster enabled
+- Reconnect on error enabled
 
 This will attempt to login to Fortnite, if that failed this will throw a `FortniteAuthenticationException`.
 
