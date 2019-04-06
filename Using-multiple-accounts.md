@@ -16,21 +16,26 @@ Take 3 accounts for example, all connecting to the XMPP service with roster load
 
 This is alot to write and is in general pretty messy. Here is the equivalent with the `MultipleAccountsProvider`.
 ```java
-            final var args = new String[] {username1, password1, username2, password2, username3, password3};
-            final var provider = new MultipleAccountsProvider(new MultipleAccountsProvider.BasicXMPPConfiguration(true, false));
-            provider.addMany(FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN, args);
-            provider.connectAllAsync(callback -> {
-                if (!callback) System.err.println("One of the accounts failed.");
+        final var args = new String[] {username1, password1, username2, password2, username3, password3};
+        final var provider = new MultipleAccountsProvider();
+        final var config = new FortniteXMPPConfiguration(true, false, true, 1, TimeUnit.MINUTES);
+        provider.addManyAccounts(config, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN, args);
 
-                if (callback) {
-                    System.err.println("All connected!");
-                    // do stuff
-                }
-
-            });
+        provider.connectAllAsync(result -> {
+            if (result) System.err.println("All accounts connected!");
+            if (!result) System.err.println("Something failed!");
+        });
 ```
 
-There are also sync methods to connect, aswell as methods to add builders instead of credential pairs.
+Or you can connect sync:
+```java
+        final var args = new String[] {username1, password1, username2, password2, username3, password3};
+        final var provider = new MultipleAccountsProvider();
+        final var config = new FortniteXMPPConfiguration(true, false, true, 1, TimeUnit.MINUTES);
+        provider.addManyAccounts(config, FortniteXMPP.AppType.FORTNITE, FortniteXMPP.PlatformType.WIN, args);
+
+        provider.connectAll();
+```
 
 # Getting an account
 ```java
