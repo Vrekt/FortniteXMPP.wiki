@@ -23,6 +23,14 @@ xmpp.connectAsync(result -> {
 });
 ```
 
+```java
+xmpp.onReconnect(v -> // do something {});
+```
+
+```java
+xmpp.onConnected(v -> // do something {});
+```
+
 If `result` is false this indicates that the attempt made to connect failed.
 
 # Cleanup
