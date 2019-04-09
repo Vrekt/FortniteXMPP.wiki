@@ -28,6 +28,14 @@ This will reconnect every 7 hours.
 if(xmpp.isReconnecting()) // do something
 ```
 
+```java
+xmpp.onReconnect(v -> // do something {});
+```
+
+```java
+xmpp.onConnected(v -> // do something {});
+```
+
 # Closing notes
 If a connection error occurs then the library will attempt to automatically reconnect within the specified time from the configuration, or 5 seconds as default.
 
