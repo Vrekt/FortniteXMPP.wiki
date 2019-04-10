@@ -36,7 +36,12 @@ This section covers how joining a party works. Fortnite has a basic authenticati
 - Myself receives the invitation and replies with `com.epicgames.party.joinrequest`
 - Recipient receives the join request and replies with `com.epicgames.party.joinrequest.approved`
 - Myself receives the join request approved and replies with `com.epicgames.party.joinacknowledged`
-- Recipient receives the join acknowledged and replies with `com.epicgames.party.joinacknowledged.response`
+- Recipient replies with `com.epicgames.party.memberjoined`
+- Recipient replies with `com.epicgames.party.data`
+- Recipient replies with `com.epicgames.party.memberdata`
+- Recipient receives join acknowledge and replies with `com.epicgames.party.joinacknowledged.response`
+- Recipient replies with `com.epicgames.party.data`
+- Recipient replies with `com.epicgames.party.updatepartyconfiguration`
 
 **ANOTHER MEMBER IS JOINING A PARTY YOU CREATED**
 - Myself sends `com.epicgames.party.invitation`
@@ -45,11 +50,12 @@ This section covers how joining a party works. Fortnite has a basic authenticati
 - Myself receives the query joinability and replies with `com.epicgames.party.queryjoinability.response`
 - Recipient receives the query joinability response and replies with `com.epicgames.party.joinrequest`
 - Myself receives the join request and replies with `com.epicgames.party.joinrequest.approved`
+- Myself replies with `com.epicgames.party.memberjoined`
+- Myself replies with `com.epicgames.party.data`
+- Myself replies with `com.epicgames.party.memberdata`
 - Recipient receives the join request approved and replies with `com.epicgames.party.joinacknowledged`
 - Myself receives the join acknowledged and replies with `com.epicgames.party.joinacknowledged.response`
-- Myself receives the join acknowledged and replies with `com.epicgames.party.memberjoined`
 - Myself receives the join acknowledged and replies with `com.epicgames.party.data`
-- Myself receives the join acknowledged and replies with `com.epicgames.party.memberdata`
 - Myself receives the join acknowledged and replies with `com.epicgames.party.updatepartyconfiguration`
 
 # PartyMemberData
@@ -81,6 +87,7 @@ There are many static methods to do various things with `PartyMemberData` make s
 
 Here are a few:
 ```java
+PartyMemberData.forNewSkin(<args>);
 PartyMemberData.forNewBackbling(<args>);
 PartyMemberData.forReadyStatus(<args>);
 ```
