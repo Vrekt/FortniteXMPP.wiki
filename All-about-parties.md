@@ -70,26 +70,27 @@ This section covers how joining a party works. Fortnite has a basic authenticati
 
 You can create your own `PartyMemberData` like so:
 ```java
-final var data = PartyMemberData.forMyself(Skin.CID_175_Athena_Commando_M_Celestial, Backbling.BID_138_Celestial, InputType.KEYBOARD_AND_MOUSE, FortniteXMPP.PlatformType.WIN);
+final var data = self = PartyMemberData.create(partyId, Skin.CID_175_Athena_Commando_M_Celestial,
+                Backbling.BID_138_Celestial, null, InputType.KEYBOARD_AND_MOUSE, PlatformType.WIN);
 ```
 
-In the code snippet above this creates `PartyMemberData` with the galaxy skin and backbling, an input type of keyboard and mouse and a platform type of windows.
+In the code snippet above this creates `PartyMemberData` with the galaxy skin and backbling, no battlepass, an input type of keyboard and mouse and a platform type of windows.
 
-Before sending this, make sure you update the party Id to whatever party you are sending to.
+You can also use the `PartyMemberDataTemplate` this holds on to the above information but allows you to set the party ID whenever. Useful for managing multiple parties.
 ```java
-final var data = PartyMemberData.forMyself(Skin.CID_175_Athena_Commando_M_Celestial, Backbling.BID_138_Celestial, InputType.KEYBOARD_AND_MOUSE, FortniteXMPP.PlatformType.WIN);
-data.setPartyIdAndBuild(partyIdHere);
+final var self = new PartyMemberDataTemplate(Skin.CID_061_Athena_Commando_F_SkiGirl, Backbling.BID_005_Raptor, InputType.KEYBOARD_AND_MOUSE, null, PlatformType.WIN);
 
-// send the data....
+// later... or another event...
+resource.sendRequestTo(self.build(party), party.members());
 ```
 
 There are many static methods to do various things with `PartyMemberData` make sure you check them all out!
 
 Here are a few:
 ```java
-PartyMemberData.forNewSkin(<args>);
-PartyMemberData.forNewBackbling(<args>);
-PartyMemberData.forReadyStatus(<args>);
+PartyMemberData.createToChangeSkin(<args>);
+PartyMemberData.createToChangeBackbling(<args>);
+PartyMemberData.createToChangeStatus(<args>);
 ```
 
 You can also receive somebody elses `PartyMemberData` and get properties about them! Do this by overriding `onPartyMemberDataReceived` in `PartyListener`.
@@ -109,14 +110,12 @@ If you are joining another persons party, you should override the method `onJoin
 ```java
     
     final var resource = xmpp.party();
-    final var self = PartyMemberData.forMyself(Skin.CID_175_Athena_Commando_M_Celestial, Backbling.BID_138_Celestial, 
-    InputType.KEYBOARD_AND_MOUSE, FortniteXMPP.PlatformType.WIN);
+    final var self = new PartyMemberData()...
 
     // ....
 
     @Override
     public void onJoinAcknowledgedResponse(Party party, Jid from) {
-        self.setPartyIdAndBuild(party.partyId());
         resource.sendRequestTo(self, party.members());
     }
 ```
