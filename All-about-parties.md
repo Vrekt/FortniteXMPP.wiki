@@ -2,6 +2,11 @@ This page tries to cover everything about parties, including the capabilities of
 
 # Overview
 
+**NOTICE**
+This wiki is pretty much always outdated until I get around to update it/document more (which sucks).
+
+If you are finding a method or something doesn't exist anymore check out the examples below. They are almost always updated because its what I use to test!
+
 **EXAMPLES**
 
 Check out my gist, currently two examples exist.
